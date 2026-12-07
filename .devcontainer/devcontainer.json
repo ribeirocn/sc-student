@@ -1,0 +1,14 @@
+{
+  // VS Code: open the sc-student folder, then "Dev Containers: Reopen in Container".
+  "name": "Communications Security labs",
+  "image": "ghcr.io/ribeirocn/sc-student:latest",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/work,type=bind",
+  "workspaceFolder": "/work",
+  "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python3" }
+    }
+  }
+}

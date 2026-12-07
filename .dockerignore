@@ -1,0 +1,9 @@
+.git
+.github
+sc.env
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+**/*_ecb.png
+**/*_ctr.png
+.dockerignore
