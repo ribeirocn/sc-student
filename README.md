@@ -8,12 +8,11 @@ keys, so every group has different ciphertexts and different flags.
 
 ## How a lab works
 
-Every handout has three parts:
+Every handout has two parts:
 
 - **In class:** the core attack. Aim to submit its flag before you leave; we
   are there to help, so this is the time to ask.
 - **Before the oral:** the rest, finished at home and handed in with the zip.
-- **Optional:** extensions for groups that want more.
 
 **Every group gets its own variant** of each lab: different texts, formats,
 parameters or algorithms, shown when you log in (and with `info`). Code from

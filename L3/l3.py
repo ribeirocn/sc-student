@@ -58,20 +58,6 @@ def task_c() -> None:
     #      bs-1 recovered bytes as the prefix)
 
 
-# ---------------------------------------------------------------- Optional X
-
-
-def task_x() -> None:
-    o = Oracle.from_env(5303)
-    print("\n".join(o.welcome))  # your profile format
-    # profile <hex email>  -> E_k(profile) in ECB mode (same cipher as task C)
-    # signin  <hex profile>
-    # TODO: forge a profile with role=admin by cutting and pasting blocks.
-    #       Hint: what does a block holding "admin" + PKCS#7 padding look like,
-    #       and how long must the email be so that "...role=" ends a block?
-
-
 if __name__ == "__main__":
     task_d()
     task_c()
-    task_x()

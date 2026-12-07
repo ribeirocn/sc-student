@@ -1,7 +1,7 @@
 # L3 — Why ECB fails
 
 **Theory:** chapters 08–13 (block ciphers, AES, block cipher security, cipher
-modes). **Skeleton:** `L3/l3.py`, `L3/penguin.py`. **Oracles:** ports 5301–5303.
+modes). **Skeleton:** `L3/l3.py`, `L3/penguin.py`. **Oracles:** ports 5301 and 5302.
 
 A good block cipher used block by block, with no randomness and no chaining
 (ECB), is not a good encryption scheme. Today you see it, then you exploit it.
@@ -10,11 +10,9 @@ A good block cipher used block by block, with no randomness and no chaining
 |---|---|---|
 | **In class** | Warm-up, D — ECB or not?, C — Byte-at-a-time decryption | flags D and C before you leave |
 | **Before the oral** | finish C if needed; notes | flags + notes |
-| Optional | X — Cut and paste | flag |
 
-Your group's variant (the other mode in D, the profile format in X) is shown
-when you log in, and with `info`. The block cipher behind C and X is not
-announced: finding out what you can about it is part of the task. See L1 for
+Your group's variant (the other mode in D) is shown when you log in, and with `info`. The block cipher behind C is not
+announced: finding out what you can about it is part of the task. See L0 for
 the connection set-up.
 
 ## Warm-up — The ECB penguin (10 minutes, local) · in class
@@ -38,41 +36,72 @@ Win 20 rounds in a row to get the flag.
 
 ## Task C — Byte-at-a-time ECB decryption (port 5302) · in class
 
-`enc <hex>` returns `E_k(your_input || SECRET)` in ECB mode with PKCS#7 padding,
+`enc <hex>` returns `E_k(your_input ‖ SECRET)` in ECB mode with PKCS#7 padding,
 for some block cipher E; the key and `SECRET` never change. Recover `SECRET` (it
 contains the flag).
 
-1. Find the block size: send 1, 2, 3, … bytes and watch the ciphertext length.
-   As a bonus, deduce the length of `SECRET`. Which block ciphers have this block
-   size?
-2. Confirm that the mode is ECB.
-3. Send `bs − 1` filler bytes: the first block is now `filler || SECRET[0]`.
-   Encrypt `filler || g` for all 256 values of `g` and find the match.
-4. Generalise: recover the next byte with one byte less of filler, using the
-   bytes you already know, and continue across block boundaries.
-5. How many queries did you need for the whole secret? Submit the flag.
+**The one fact the attack uses:** in ECB, two equal plaintext blocks always give
+two equal ciphertext blocks. So if you can make the server encrypt a block in
+which **only one byte is unknown**, you can find that byte by encrypting the
+same block yourself with each of the 256 possible values and seeing which
+ciphertext block matches.
+
+**Step 1 — block size and mode.** Send 0, 1, 2, … bytes and watch the length of
+the ciphertext: it jumps by one block at some point, and the jump is the block
+size *bs*. Then send 3·bs equal bytes: if two ciphertext blocks are equal, it is
+ECB. (Bonus: from the input length at which the jump happened, deduce the length
+of `SECRET`. Which block ciphers have your block size?)
+
+**Step 2 — the first byte.** In the example below *bs* = 8, `A` is your filler
+byte, and S₀ S₁ S₂ … are the unknown bytes of `SECRET`.
+
+Send bs − 1 = 7 filler bytes. What the server encrypts is your input followed by
+the secret, so the first block holds 7 known bytes and **one** unknown byte:
+
+    you send   A A A A A A A
+    encrypted  [A A A A A A A S₀] [S₁ S₂ S₃ S₄ S₅ S₆ S₇ S₈] [S₉ …
+
+Keep the first ciphertext block: this is the *target*. Now send, for every value
+g = 0 … 255, the block `A A A A A A A g` and keep the first ciphertext block of
+each answer. Exactly one of them equals the target: that g is S₀.
+
+**Step 3 — the next bytes of the first block.** Send one filler byte less, so the
+secret moves one position to the left:
+
+    you send   A A A A A A
+    encrypted  [A A A A A A S₀ S₁] [S₂ …
+
+S₀ is known now, so again only the last byte is unknown: try all
+`A A A A A A S₀ g` and match. Continue: with 5 filler bytes the first block is
+`A A A A A S₀ S₁ S₂`, and so on, until you know S₀ … S₇.
+
+**Step 4 — past the first block.** For S₈ start again with 7 filler bytes, but
+look at the **second** ciphertext block:
+
+    you send   A A A A A A A
+    encrypted  [A A A A A A A S₀] [S₁ S₂ S₃ S₄ S₅ S₆ S₇ S₈] [S₉ …
+
+Its first 7 bytes S₁ … S₇ are known and its last byte S₈ is not: build the 256
+guesses as `S₁ S₂ S₃ S₄ S₅ S₆ S₇ g`. In general, to find byte *n*:
+
+- send bs − 1 − (n mod bs) filler bytes;
+- the target is ciphertext block number ⌊n / bs⌋;
+- each guess is: **the last bs − 1 bytes of (filler ‖ known secret bytes)**, then g;
+- compare the target with the **first** block of each guess's ciphertext.
+
+Stop when you have as many bytes as the length of `SECRET`, read the flag and
+submit it. How many queries did you need for the whole secret?
 
 > Each query is a network round trip. One at a time, thousands of queries can
-> take minutes; send the 256 guesses for a byte as **one batch** with
-> `o.cmds([...])` (see `README.md`) and the whole secret takes seconds.
-
-## Optional X — Cut and paste (port 5303)
-
-`profile <hex email>` returns your encrypted profile, in the format shown at
-login (ECB mode, PKCS#7 padding, the same block cipher as task C; `&` and `=`
-are not allowed in the email). `signin <hex>` decrypts a profile and signs you
-in. Become `role=admin` by assembling ciphertext blocks from different
-profiles. (The email is given in hex, so you can put any byte in it, including
-padding bytes.)
+> take minutes; send the target and the 256 guesses for a byte as **one batch**
+> with `o.cmds([...])` (see `README.md`) and the whole secret takes seconds.
 
 ## For your notes (L3.md) and the oral
 
 Your notes must say **what was specific to your variant**: the other mode in D,
-your block size and what it tells you about the cipher, and (if you did X)
-how your profile format determined which blocks you cut.
+and your block size and what it tells you about the cipher.
 
 - Write the IND game that ECB loses (chapter 13, "ECB is not semantic secure")
   and the adversary's advantage.
 - Which property of CBC with a random IV (or CTR) defeats Task C, and why does
   it also defeat Task D?
-- Task X: name a second weakness, besides determinism, that made it possible.
