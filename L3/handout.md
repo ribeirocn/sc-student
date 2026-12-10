@@ -15,6 +15,43 @@ Your group's variant (the other mode in D) is shown when you log in, and with `i
 announced: finding out what you can about it is part of the task. See L0 for
 the connection set-up.
 
+<!-- example:start -->
+## What the oracles look like
+
+Real sessions with a **demo group** (G00), so that you can write your parsing
+code before the class. Your group's keys, flags and variant are different:
+check your own welcome lines when you connect. Long hex lines are cut here;
+the oracle sends them whole. From Python, `o.welcome` holds the lines after
+login and `o.cmd("...")` returns the lines of one answer.
+
+```
+$ python3 sclient.py 5301
+== L3 / mode detection ==
+Each round the server encrypts your plaintext with AES, adding 5-10 random bytes before and after it. Win 20 rounds in a row.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+Your server uses either ECB or CBC (random IV/nonce), chosen at random each round. Answer with: guess ecb | guess cbc
+> encrypt 4141414141414141414141414141414141414141414141414141414141414141
+bd7a4396e6388a9f954f52aa675e9c362bb4f86c586a352dcf3aee0c… (48 bytes)
+> guess ecb
+Correct. Streak 1/20.
+```
+
+```
+$ python3 sclient.py 5302
+== L3 / ECB suffix oracle ==
+The server returns E_k(your_input || SECRET) in ECB mode with PKCS#7 padding, for some block cipher E. The key k and SECRET never change.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+> enc
+94b7dabad6ba8abc9c72d5b44cb7ef5ce705b095dc61ebdea5767824… (112 bytes)
+> enc 41
+c579f61200511a3ea3d4962669c097482bdca7a1f1816c63bc6eb3fe… (112 bytes)
+> enc 4141414141414141
+87071bc1b17db39b3f203377bb8f728e6c33fe26ff24ab73b88b55fa… (112 bytes)
+```
+<!-- example:end -->
+
 ## Warm-up — The ECB penguin (10 minutes, local) · in class
 
 If you have not installed it in L0, `python3 -m pip install pillow`; then run `python3 penguin.py logo.png` on any PNG or JPEG

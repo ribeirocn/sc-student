@@ -21,6 +21,48 @@ that `sc-check` passes, then script the attack: `python3 L1/l1.py`. If `SC_HOST`
 changed, update it in `sc.env`. If you could not connect in L0, tell us at the
 start of the class.
 
+<!-- example:start -->
+## What the oracles look like
+
+Real sessions with a **demo group** (G00), so that you can write your parsing
+code before the class. Your group's keys, flags and variant are different:
+check your own welcome lines when you connect. Long hex lines are cut here;
+the oracle sends them whole. From Python, `o.welcome` holds the lines after
+login and `o.cmd("...")` returns the lines of one answer.
+
+```
+$ python3 sclient.py 5101
+== L1 / two-time pad ==
+A careless server encrypted 15 sentences with the same keystream.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+> ciphertexts
+e460a844fd079b7f8f7e24be64374f6c3a10f1ed2725af4add50d443… (100 bytes)
+e460a844f90a937bc77837ee763954677917edeb2538fb06c64bc543… (101 bytes)
+e460a844e600866ac33d37ab733356767319f0f6333efb05d95ddf06… (114 bytes)
+f57ea816f74f9c6ad83d2ca06433546c3a04fbea332fbf4add50d443… (99 bytes)
+… (11 more lines)
+```
+
+```
+$ python3 sclient.py 5102
+== L1 / session tokens ==
+A web server gives every new session a token from glibc random(). Its generator is seeded when you connect and shared by all sessions.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+Your server calls initstate() with its own state size before using random(),
+so the generator is one of glibc's additive generators: find its recurrence.
+> session 5
+1800978898
+968099744
+1643926362
+644610343
+… (1 more line)
+> admin 123456789
+Wrong. One more attempt for this admin session.
+```
+<!-- example:end -->
+
 ## Task A — Two-time pad (port 5101) · in class
 
 A careless server encrypted 15 English sentences with a stream cipher, using the

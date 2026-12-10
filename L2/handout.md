@@ -18,6 +18,56 @@ in, and with `info`. See L0 for the connection set-up.
 Notation: ⊕ is XOR, ‖ is concatenation, and for a stream cipher
 "encrypt m" means **c = m ⊕ keystream**.
 
+<!-- example:start -->
+## What the oracles look like
+
+Real sessions with a **demo group** (G00), so that you can write your parsing
+code before the class. Your group's keys, flags and variant are different:
+check your own welcome lines when you connect. Long hex lines are cut here;
+the oracle sends them whole. From Python, `o.welcome` holds the lines after
+login and `o.cmd("...")` returns the lines of one answer.
+
+```
+$ python3 sclient.py 5201
+== L2 / bank cookie ==
+Your bank session cookie is AES-CTR encrypted. There is no MAC.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+Your cookie plaintext is: user=guest;admin=0;amt=0010;exp=2099
+Goal: admin=1 and amt >= 9000
+> cookie
+6a1cd9326146fe2a466b95ec9e58d33b38decc807a996a4e020b55da… (44 bytes)
+> redeem 6a1cd9326146fe2a466b95ec9e58d33b38decc807a996a4e020b55da9c73b2a7dce175f525271a17d884ff29
+Transfer of 10 approved for an ordinary user.
+```
+
+```
+$ python3 sclient.py 5202
+== L2 / WEP frames ==
+Captured WEP-style frames: RC4(IV || k)(payload || CRC-32 ICV).
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+Frame payload format: src=172.22.5.26;dst=172.22.5.54;msg=<unknown text>
+Goal: make the access point forward a frame to 172.22.5.81 (your machine).
+> frame
+e2ed1487fcc88a8b9b2347cb052dd77fe6691263c3f8524ff28205a5… (67 bytes)
+> inject e2ed1487fcc88a8b9b2347cb052dd77fe6691263c3f8524ff28205a5a8f42c27d15a4048a1095bcd94e588b1d9a7c93a808fdd…
+Frame forwarded to 172.22.5.54.
+```
+
+```
+$ python3 sclient.py 5203
+== L2 / LFSR cipher ==
+Messages are encrypted by XOR with the output of a single secret LFSR.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+Every message of yours starts with the header '-----BEGIN LFSR MESSAGE-----\n'
+One keystream bit per clock, 8 bits per byte (find out in which order).
+> ciphertext
+e5483157b6f77f5c0be92b1ea88e73f28df7a6bf9d4f4d3e2fdfd9e1… (119 bytes)
+```
+<!-- example:end -->
+
 ## Task A1 — The malleable cookie (port 5201) · in class
 
 Your bank keeps your session in a cookie encrypted with **AES in CTR mode, with

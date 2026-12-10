@@ -8,6 +8,44 @@ every group can reach the lab oracles, has registered its members, and has
 submitted a flag once, so that next week you spend the class on cryptography
 and not on installing software.
 
+<!-- example:start -->
+## What the oracles look like
+
+Real sessions with a **demo group** (G00), so that you can write your parsing
+code before the class. Your group's keys, flags and variant are different:
+check your own welcome lines when you connect. Long hex lines are cut here;
+the oracle sends them whole. From Python, `o.welcome` holds the lines after
+login and `o.cmd("...")` returns the lines of one answer.
+
+```
+$ python3 sclient.py 5001
+== L0 / hello ==
+Welcome to the Communications Security labs. This week only checks that everything works.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+Your first flag is SC{d52202dbc390795c}  -- submit it with:  submit SC{d52202dbc390795c}
+Then register your group:  members <student number> <student number> <student number>
+> whoami
+group G00: 1100001, 1100002, 1100003
+> members 1100001 1100002 1100003
+OK group G00: 1100001, 1100002, 1100003. (Run it again to correct it; the last one counts.)
+> whoami
+group G00: 1100001, 1100002, 1100003
+> submit SC{0000000000000000}
+WRONG
+```
+
+```
+$ python3 sclient.py 5002
+== L0 / warm-up ==
+A message was XORed with one secret byte. Find the byte and read the message.
+Start with: login <group> <token>
+(logged in as G00; type help, or quit to leave)
+> challenge
+a8818c909796d89a818c9d8bd8979a929d9b8c8bd8998a9dd88b9d89… (99 bytes)
+```
+<!-- example:end -->
+
 ## 1. Form your group and get your token
 
 Groups have **3 students**. Each group gets a **group id** (e.g. `G03`) and a
