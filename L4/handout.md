@@ -69,9 +69,19 @@ When you log in, the oracle shows your record format, its field separator and
 your goal: a field such as `admin=true`. The server **removes the separator and
 `=`** from your input, so you cannot just type `;admin=true`.
 
-- `store <hex>` stores your input and returns hex(IV ‖ C).
-- `load <hex>` makes the server decrypt a record and read its fields (fields
-  without `=`, such as garbage, are ignored).
+- `store <hex>`: your input is the hex-decoded bytes (at most 256). The server
+  removes the separator and `=` from them, puts what is left in place of
+  `<your input>` in your record format, PKCS#7-pads the **whole record**
+  (prefix + input + suffix) and encrypts it with a fresh random IV. It returns
+  hex(IV ‖ C). You send only your input: the server adds the prefix and suffix.
+- `load <hex>`: send any hex(IV ‖ C), for example a modified one. The server
+  decrypts it, splits it at the separator and reads the `field=value` parts
+  (parts without `=`, such as garbage, are ignored). It **never shows you the
+  decrypted record**. It answers only with one of:
+  - `Record rejected: bad padding.`
+  - `Record accepted (N fields), admin is 'not set'.`, the number of fields
+    and the value of your goal field;
+  - the flag, if your goal field has the goal value.
 
 **The idea.** Look at the decryption rule Pⱼ = D(Cⱼ) ⊕ Cⱼ₋₁. If you XOR a value
 δ into the ciphertext block Cⱼ₋₁, then:
