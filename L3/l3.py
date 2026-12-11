@@ -5,6 +5,7 @@
 Your group's variant is in o.welcome (printed below) and in o.cmd("info").
 """
 
+# %% Setup (run this cell first): imports and helpers
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ def blocks(c: bytes, n: int) -> list[bytes]:
 # pixels of any PNG/JPEG with AES-ECB and AES-CTR. Compare the two images.
 # Nothing to submit; keep the images for your notes.
 
-# ---------------------------------------------------------------- Task D (in class)
+# %% ---------------------------------------------------------------- Task D (in class)
 
 
 def task_d() -> None:
@@ -36,7 +37,7 @@ def task_d() -> None:
     # You just played the IND-CPA game: which plaintext did you choose, and why?
 
 
-# ---------------------------------------------------------------- Task C (in class)
+# %% ---------------------------------------------------------------- Task C (in class)
 
 
 def task_c() -> None:
@@ -58,6 +59,7 @@ def task_c() -> None:
     #      bs-1 recovered bytes as the prefix)
 
 
+# %% Run all tasks (same as: python3 L3/l3.py)
 if __name__ == "__main__":
     task_d()
     task_c()

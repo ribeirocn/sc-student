@@ -69,6 +69,24 @@ command directly: `./sc.sh python3 L1/l1.py`.
 *Reopen in Container*: the editor and its terminal then run inside the lab
 environment.
 
+**Trying things step by step (VS Code).** The skeletons are split into cells by
+`# %%` lines. Click *Run Cell* above a cell (or press Shift+Enter inside it): it
+runs in an *Interactive* panel that keeps its variables, like a Jupyter
+notebook. Run the *Setup* cell first. Then type commands at the bottom of the
+panel and see the answers at once, for example:
+
+```python
+o = Oracle.from_env(5401)    # connect and log in (settings from sc.env)
+o.welcome                    # your group's variant
+o.cmd("info")                # any oracle command; returns the answer's lines
+```
+
+Running a task's cell only defines its function: call it with `task_a()`. The
+file is still a normal script, so `python3 L4/l4.py` runs everything from start
+to end. If the server closes an idle connection, run the `Oracle.from_env` line
+again. In the container this works out of the box. With your own Python, it
+needs `pip install ipykernel` and VS Code's *Jupyter* extension.
+
 Only one laptop per group needs to work; still, try to get it running on
 all three.
 

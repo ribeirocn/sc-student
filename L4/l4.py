@@ -3,6 +3,7 @@
     python3 L4/l4.py          # settings in sc.env (see README.md)
 """
 
+# %% Setup (run this cell first): imports and helpers
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def pkcs7(b: bytes) -> bytes:
     return b + bytes([k]) * k
 
 
-# ---------------------------------------------------------------- Task A (in class)
+# %% ---------------------------------------------------------------- Task A (in class)
 
 
 def task_a() -> None:
@@ -41,7 +42,7 @@ def task_a() -> None:
     # print(o.one(f"load {bytes(raw).hex()}"))
 
 
-# ---------------------------------------------------------------- Task B (before the oral)
+# %% ---------------------------------------------------------------- Task B (before the oral)
 
 
 def task_b() -> None:
@@ -58,6 +59,7 @@ def task_b() -> None:
     # TODO 3: o.one(f"open {g:03d}") and submit the flag.
 
 
+# %% Run all tasks (same as: python3 L4/l4.py)
 if __name__ == "__main__":
     task_a()
     task_b()

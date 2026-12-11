@@ -3,13 +3,14 @@
     python3 L0/l0.py          # settings in sc.env (see README.md)
 """
 
+# %% Setup (run this cell first): imports and helpers
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sclient import Oracle  # noqa: E402
 
-# ---------------------------------------------------------------- Python warm-up
+# %% ---------------------------------------------------------------- Python warm-up
 # Run these lines in an interactive Python and make sure you understand each one.
 #
 #   b = "Hi!".encode()          # str -> bytes
@@ -29,5 +30,6 @@ def task_w() -> None:
     #       inside it, and submit it:  print(o.cmd("submit SC{...}"))
 
 
+# %% Run all tasks (same as: python3 L0/l0.py)
 if __name__ == "__main__":
     task_w()

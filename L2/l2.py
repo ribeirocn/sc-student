@@ -5,6 +5,7 @@
 Your group's variant is in o.welcome (printed below) and in o.cmd("info").
 """
 
+# %% Setup (run this cell first): imports and helpers
 import sys
 import zlib
 from pathlib import Path
@@ -17,7 +18,7 @@ def xor(a: bytes, b: bytes) -> bytes:
     return bytes(x ^ y for x, y in zip(a, b))
 
 
-# ---------------------------------------------------------------- Task A1 (in class)
+# %% ---------------------------------------------------------------- Task A1 (in class)
 
 
 def task_a1() -> None:
@@ -31,7 +32,7 @@ def task_a1() -> None:
     # print(o.one(f"redeem {(nonce + forged).hex()}"))
 
 
-# ---------------------------------------------------------------- Task A2 (in class)
+# %% ---------------------------------------------------------------- Task A2 (in class)
 
 
 def task_a2() -> None:
@@ -48,7 +49,7 @@ def task_a2() -> None:
     # print(o.one(f"inject {forged.hex()}"))
 
 
-# ---------------------------------------------------------------- Task B (before the oral)
+# %% ---------------------------------------------------------------- Task B (before the oral)
 
 
 def bits(data: bytes, msb_first: bool) -> list[int]:
@@ -82,6 +83,7 @@ def task_b() -> None:
     # TODO 2: regenerate the whole keystream from the first L bits, decrypt.
 
 
+# %% Run all tasks (same as: python3 L2/l2.py)
 if __name__ == "__main__":
     task_a1()
     task_a2()

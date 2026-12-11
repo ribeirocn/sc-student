@@ -3,6 +3,7 @@
     python3 L1/l1.py          # settings in sc.env (see README.md)
 """
 
+# %% Setup (run this cell first): imports and helpers
 import sys
 from pathlib import Path
 
@@ -14,7 +15,7 @@ def xor(a: bytes, b: bytes) -> bytes:
     return bytes(x ^ y for x, y in zip(a, b))
 
 
-# ---------------------------------------------------------------- Task A
+# %% ---------------------------------------------------------------- Task A
 
 
 def task_a() -> None:
@@ -39,7 +40,7 @@ def task_a() -> None:
     # When a sentence contains SC{...}:  print(o.cmd("submit SC{...}"))
 
 
-# ---------------------------------------------------------------- Task B
+# %% ---------------------------------------------------------------- Task B
 
 
 def task_b() -> None:
@@ -57,6 +58,7 @@ def task_b() -> None:
     #         print(o.cmd(f"admin {guess}"))   # you get two attempts
 
 
+# %% Run all tasks (same as: python3 L1/l1.py)
 if __name__ == "__main__":
     task_a()
     task_b()
